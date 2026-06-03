@@ -1,0 +1,38 @@
+# AWS 配置
+aws:
+  region: ap-southeast-1
+  instance_type: t3.medium
+  ami_id: ami-xxxxx  # Amazon Linux 2023
+  key_name: openclaw-ec2-key
+  subnet_id: subnet-xxxxx  # 可留空，脚本自动选择有公网的 subnet
+  
+# 数据库配置
+db:
+  host: agenthub-db.xxxx.ap-southeast-1.rds.amazonaws.com
+  port: 5432
+  database: neo
+  user: agenthub
+  password: "YourSecurePassword!"
+
+# OpenClaw 配置
+openclaw:
+  version: "2026.5.28"
+  workspace_path: /home/ec2-user/ai-order
+  agent_name: ai-order
+  agent_model: minimax-portal/MiniMax-M2.7
+  
+# 认证配置
+auth:
+  gateway_password: "YourSecurePassword!"
+  webchat_token: "ocgt_auto_generated"
+
+# 飞书配置（可选）
+feishu:
+  app_id: ""
+  app_secret: ""
+  webhook_url: ""
+  
+# Cloudflare Tunnel 配置（可选，临时隧道无需配置）
+cloudflare:
+  tunnel_name: openclaw-tunnel
+  tunnel_token: ""  # 留空则创建临时隧道
